@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design MD Reverse Engineer"
+  short_description: "Extract a site's design system into an AI execution guide with hard constraints."
+  default_prompt: "Use $design-md-reverse-engineer to analyze a website URL and generate DESIGN.md, preview.html, and preview-dark.html as a strict AI execution guide with hard visual constraints."

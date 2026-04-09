@@ -1,0 +1,4 @@
+interface:
+  display_name: "Page Design Reverse Engineer"
+  short_description: "Extract one page into a constrained AI execution guide."
+  default_prompt: "Use $page-design-reverse-engineer to analyze a specific URL or page type and generate focused DESIGN.md, preview.html, and preview-dark.html files as a strict AI execution guide with hard constraints."

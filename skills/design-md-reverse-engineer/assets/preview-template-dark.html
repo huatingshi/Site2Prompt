@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{SITE_NAME}} Design System Preview (Dark)</title>
+  <style>
+    :root {
+      --bg: {{DARK_BACKGROUND_BASE}};
+      --surface: {{DARK_SURFACE_RAISED}};
+      --surface-soft: {{DARK_SURFACE_SOFT}};
+      --text: {{DARK_TEXT_PRIMARY}};
+      --text-muted: {{DARK_TEXT_SECONDARY}};
+      --brand: {{ACCENT_BRAND}};
+      --brand-hover: {{ACCENT_BRAND_HOVER}};
+      --border: {{DARK_BORDER_SUBTLE}};
+      --focus: {{FOCUS_RING}};
+      --success: {{SUCCESS}};
+      --warning: {{WARNING}};
+      --danger: {{DANGER}};
+      --radius-sm: {{RADIUS_SM}};
+      --radius-md: {{RADIUS_MD}};
+      --radius-lg: {{RADIUS_LG}};
+      --shadow-1: {{DARK_SHADOW_1}};
+      --shadow-2: {{DARK_SHADOW_2}};
+      --font-sans: {{FONT_PRIMARY}};
+      --font-mono: {{FONT_MONO}};
+      --max-width: 1180px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans), system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.05), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: var(--max-width); margin: 0 auto; padding: 32px 20px 80px; }
+    .hero, .panel, .nav-demo, .card, .elevation {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+    .hero {
+      display: grid;
+      gap: 18px;
+      padding: 28px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--surface-soft) 90%, black), var(--surface));
+      box-shadow: var(--shadow-1);
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 56px; line-height: 1.02; letter-spacing: -0.04em; }
+    h2 { font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; }
+    p { color: var(--text-muted); max-width: 70ch; }
+    .section { margin-top: 44px; display: grid; gap: 18px; }
+    .grid, .card-row, .elevation-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .actions, .button-row, .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font: 600 14px/1 var(--font-sans), system-ui, sans-serif;
+    }
+    .button.primary { background: var(--brand); color: #fff; box-shadow: var(--shadow-1); }
+    .button.primary.hover { background: var(--brand-hover); }
+    .button.secondary, .button.ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .button.ghost { background: transparent; }
+    .button.disabled { opacity: 0.45; }
+    .button.focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .swatch {
+      min-height: 128px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .panel, .card, .elevation { padding: 20px; box-shadow: var(--shadow-1); }
+    .card { display: grid; gap: 10px; box-shadow: var(--shadow-2); }
+    .badge {
+      width: fit-content;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      background: color-mix(in srgb, var(--brand) 16%, var(--surface));
+      color: color-mix(in srgb, var(--brand) 70%, white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .type-sample {
+      display: grid;
+      gap: 8px;
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+    }
+    .type-sample:first-of-type { border-top: 0; padding-top: 0; }
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+    .field input, .field select {
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 92%, black);
+      color: var(--text);
+      font: 500 14px/1 var(--font-sans), system-ui, sans-serif;
+      box-shadow: var(--shadow-1);
+    }
+    .field input.focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .spacing-scale { display: grid; gap: 12px; }
+    .space {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .bar { height: 12px; border-radius: 999px; background: var(--brand); }
+    .nav-demo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-1);
+    }
+    @media (max-width: 720px) {
+      h1 { font-size: 40px; }
+      .nav-demo { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">{{SITE_NAME}} Design System</div>
+      <h1>{{HERO_TITLE}}</h1>
+      <p>{{HERO_COPY}}</p>
+      <div class="actions">
+        <span class="button primary">Primary action</span>
+        <span class="button secondary">Secondary action</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="nav-demo">
+        <strong>{{SITE_NAME}}</strong>
+        <div class="nav-links">
+          <span>Overview</span>
+          <span>Components</span>
+          <span>Typography</span>
+          <span>Tokens</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Colors</h2>
+      <div class="grid">
+        <div class="swatch" style="background: {{DARK_BACKGROUND_BASE}};"><span>dark background-base</span><code>{{DARK_BACKGROUND_BASE}}</code></div>
+        <div class="swatch" style="background: {{DARK_SURFACE_RAISED}};"><span>dark surface-raised</span><code>{{DARK_SURFACE_RAISED}}</code></div>
+        <div class="swatch" style="background: {{ACCENT_BRAND}};"><span>accent-brand</span><code>{{ACCENT_BRAND}}</code></div>
+        <div class="swatch" style="background: {{DARK_TEXT_PRIMARY}};"><span>dark text-primary</span><code>{{DARK_TEXT_PRIMARY}}</code></div>
+        <div class="swatch" style="background: {{SUCCESS}};"><span>success</span><code>{{SUCCESS}}</code></div>
+        <div class="swatch" style="background: {{WARNING}};"><span>warning</span><code>{{WARNING}}</code></div>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <h2>Typography</h2>
+      <div class="type-sample"><h1>{{TYPE_DISPLAY}}</h1><code>{{DISPLAY_TOKEN}}</code></div>
+      <div class="type-sample"><h2>{{TYPE_HEADING}}</h2><code>{{HEADING_TOKEN}}</code></div>
+      <div class="type-sample"><p>{{TYPE_BODY}}</p><code>{{BODY_TOKEN}}</code></div>
+      <div class="type-sample"><code>{{MONO_SAMPLE}}</code><code>{{MONO_TOKEN}}</code></div>
+    </section>
+
+    <section class="section">
+      <h2>Buttons</h2>
+      <div class="button-row">
+        <span class="button primary">Primary</span>
+        <span class="button primary hover">Hover</span>
+        <span class="button secondary">Secondary</span>
+        <span class="button ghost">Ghost</span>
+        <span class="button secondary focus">Focus</span>
+        <span class="button primary disabled">Disabled</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Cards</h2>
+      <div class="card-row">
+        <article class="card">
+          <span class="badge">Featured</span>
+          <h3>{{CARD_TITLE_ONE}}</h3>
+          <p>{{CARD_COPY_ONE}}</p>
+        </article>
+        <article class="card">
+          <span class="badge">Default</span>
+          <h3>{{CARD_TITLE_TWO}}</h3>
+          <p>{{CARD_COPY_TWO}}</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Forms</h2>
+      <div class="grid">
+        <label class="field"><span>Email</span><input type="text" value="name@example.com" /></label>
+        <label class="field"><span>Focused input</span><input class="focus" type="text" value="Focus state" /></label>
+        <label class="field"><span>Plan</span><select><option>Starter</option><option>Pro</option></select></label>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <h2>Spacing Scale</h2>
+      <div class="spacing-scale">
+        <div class="space"><code>4px</code><span class="bar" style="width: 4px;"></span></div>
+        <div class="space"><code>8px</code><span class="bar" style="width: 8px;"></span></div>
+        <div class="space"><code>12px</code><span class="bar" style="width: 12px;"></span></div>
+        <div class="space"><code>16px</code><span class="bar" style="width: 16px;"></span></div>
+        <div class="space"><code>24px</code><span class="bar" style="width: 24px;"></span></div>
+        <div class="space"><code>32px</code><span class="bar" style="width: 32px;"></span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Elevation</h2>
+      <div class="elevation-grid">
+        <div class="elevation"><strong>Level 1</strong><p>Base dark surface with outline and restrained lift.</p></div>
+        <div class="elevation" style="box-shadow: var(--shadow-2);"><strong>Level 2</strong><p>Highlighted dark surface using the extracted shadow hierarchy.</p></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
